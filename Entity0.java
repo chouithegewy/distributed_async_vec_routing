@@ -3,6 +3,8 @@ public class Entity0 extends Entity {
     protected int[][] distanceTable = new int[NetworkSimulator.NUMENTITIES][NetworkSimulator.NUMENTITIES];
 
     final int self = 0; // whoami
+                        //
+    private java.util.HashSet<Integer> neighbors = new java.util.HashSet<>();
 
     public Entity0() {
         // Init private copy of cost for entity
@@ -14,6 +16,7 @@ public class Entity0 extends Entity {
             for (int j = 0; j < NetworkSimulator.NUMENTITIES; j++) {
                 if (i == self) {
                     distanceTable[i][j] = NetworkSimulator.cost[i][j];
+                    neighbors.add(j);
                 } else if (i == j) {
                     distanceTable[i][j] = 0;
                 } else {
@@ -21,12 +24,11 @@ public class Entity0 extends Entity {
                 }
             }
         }
+        neighbors.remove(self);
         this.printDT();
-        for (int i = 0; i < distanceTable[self].length; ++i) {
-            if (self != i && distanceTable[self][i] != 999) {
-                Packet p = new Packet(self, i, distanceTable[self]);
-                NetworkSimulator.toLayer2(p);
-            }
+        for (int neighbor : neighbors) {
+            Packet p = new Packet(self, neighbor, distanceTable[self]);
+            NetworkSimulator.toLayer2(p);
         }
     }
 
@@ -41,33 +43,18 @@ public class Entity0 extends Entity {
         System.out.println("___________________________________________");
         this.printDT();
         boolean isChanged = false;
-        // still saying no change
-        // something off
-        if (distanceTable[self][p.getSource()] != 999 // jic toLayer2 sends packet it shouldn't (and doesn't)
-                && distanceTable[self][p.getSource()] < p.getMincost(p.getDest())) { // this is never true
+        if (self == p.getDest()) {
             for (int i = 0; i < distanceTable[self].length; ++i) {
-                if (i != self
-                        && distanceTable[self][i] > distanceTable[self][p.getSource()] + p.getMincost(p.getSource())) {
-                    distanceTable[self][i] = distanceTable[self][p.getSource()] + p.getMincost(p.getSource());
+                if (distanceTable[self][i] > distanceTable[self][p.getSource()] + p.getMincost(i)) {
+                    distanceTable[self][i] = distanceTable[self][p.getSource()] + p.getMincost(i);
                     isChanged = true;
                 }
             }
-
             if (isChanged) {
-                for (int j = 0; j < distanceTable[self].length; ++j) { // the real work to check if a distance should be
-                                                                       // updated should be here
-                    if (j != self && distanceTable[self][j] != 999) { // if node 2 sends node 1 a packet and the total
-                                                                      // sum
-                                                                      // of node 2 + some other node is less than self
-                                                                      // for
-                                                                      // that same node, then update self to be the
-                                                                      // total
-                                                                      // distance,
-                                                                      // for instance
-                        // update neighbors with new updated cost table
-                        Packet update_p = new Packet(self, j, distanceTable[j]);
-                        NetworkSimulator.toLayer2(update_p);
-                    }
+                for (int neighbor : neighbors) {
+                    // update neighbors with new updated min cost table
+                    Packet update_p = new Packet(self, neighbor, distanceTable[self]);
+                    NetworkSimulator.toLayer2(update_p);
                 }
             }
         }
