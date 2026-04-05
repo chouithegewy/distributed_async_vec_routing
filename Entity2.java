@@ -1,6 +1,5 @@
 public class Entity2 extends Entity {
     int[][] distanceTable = new int[NetworkSimulator.NUMENTITIES][NetworkSimulator.NUMENTITIES];
-
     final int self = 2;
     private java.util.HashSet<Integer> neighbors = new java.util.HashSet<>();
 
@@ -13,7 +12,7 @@ public class Entity2 extends Entity {
             for (int j = 0; j < NetworkSimulator.NUMENTITIES; j++) {
                 if (i == self) {
                     distanceTable[i][j] = NetworkSimulator.cost[i][j];
-                    if (self != j) {
+                    if (distanceTable[i][j] != 0 && distanceTable[i][j] != 999) {
                         neighbors.add(j);
                     }
                 } else if (i == j) {
@@ -23,7 +22,7 @@ public class Entity2 extends Entity {
                 }
             }
         }
-        neighbors.remove(self);
+        System.out.println("neighbors node " + self + ": " + neighbors.toString());
         System.out.println("neighbors: " + neighbors.toString());
         this.printDT();
         for (int neighbor : neighbors) {
@@ -31,7 +30,6 @@ public class Entity2 extends Entity {
             NetworkSimulator.toLayer2(p);
         }
     }
-
     // Handle updates when a packet is received. Students will need to call
     // NetworkSimulator.toLayer2() with new packets based upon what they
     // send to update. Be careful to construct the source and destination of
@@ -49,6 +47,7 @@ public class Entity2 extends Entity {
                     distanceTable[self][i] = distanceTable[self][p.getSource()] + p.getMincost(i);
                     isChanged = true;
                 }
+                distanceTable[p.getSource()][i] = p.getMincost(i);
             }
             if (isChanged) {
                 for (int neighbor : neighbors) {

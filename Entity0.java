@@ -1,9 +1,6 @@
 public class Entity0 extends Entity {
-    // Principle data structure
     protected int[][] distanceTable = new int[NetworkSimulator.NUMENTITIES][NetworkSimulator.NUMENTITIES];
-
     final int self = 0; // whoami
-                        //
     private java.util.HashSet<Integer> neighbors = new java.util.HashSet<>();
 
     public Entity0() {
@@ -16,7 +13,9 @@ public class Entity0 extends Entity {
             for (int j = 0; j < NetworkSimulator.NUMENTITIES; j++) {
                 if (i == self) {
                     distanceTable[i][j] = NetworkSimulator.cost[i][j];
-                    neighbors.add(j);
+                    if (distanceTable[i][j] != 0 && distanceTable[i][j] != 999) {
+                        neighbors.add(j);
+                    }
                 } else if (i == j) {
                     distanceTable[i][j] = 0;
                 } else {
@@ -24,7 +23,7 @@ public class Entity0 extends Entity {
                 }
             }
         }
-        neighbors.remove(self);
+        System.out.println("neighbors node " + self + ": " + neighbors.toString());
         this.printDT();
         for (int neighbor : neighbors) {
             Packet p = new Packet(self, neighbor, distanceTable[self]);
@@ -49,6 +48,7 @@ public class Entity0 extends Entity {
                     distanceTable[self][i] = distanceTable[self][p.getSource()] + p.getMincost(i);
                     isChanged = true;
                 }
+                distanceTable[p.getSource()][i] = p.getMincost(i);
             }
             if (isChanged) {
                 for (int neighbor : neighbors) {

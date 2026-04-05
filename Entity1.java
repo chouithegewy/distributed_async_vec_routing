@@ -1,23 +1,21 @@
 public class Entity1 extends Entity {
     int[][] distanceTable = new int[NetworkSimulator.NUMENTITIES][NetworkSimulator.NUMENTITIES];
-
     final int self = 1;
-
     private java.util.HashSet<Integer> neighbors = new java.util.HashSet<>();
 
-    // Perform any necessary initialization in the constructor
     public Entity1() {
         // Init private copy of cost for entity
         // cost[1][0] = 1;
         // cost[1][1] = 0;
         // cost[1][2] = 1;
         // cost[1][3] = 999;
-
         for (int i = 0; i < NetworkSimulator.NUMENTITIES; ++i) {
             for (int j = 0; j < NetworkSimulator.NUMENTITIES; j++) {
                 if (i == self) {
                     distanceTable[i][j] = NetworkSimulator.cost[i][j];
-                    neighbors.add(j);
+                    if (distanceTable[i][j] != 0 && distanceTable[i][j] != 999) {
+                        neighbors.add(j);
+                    }
                 } else if (i == j) {
                     distanceTable[i][j] = 0;
                 } else {
@@ -25,7 +23,7 @@ public class Entity1 extends Entity {
                 }
             }
         }
-        neighbors.remove(self);
+        System.out.println("neighbors node " + self + ": " + neighbors.toString());
         this.printDT();
         for (int neighbor : neighbors) {
             Packet p = new Packet(self, neighbor, distanceTable[self]);
@@ -50,6 +48,7 @@ public class Entity1 extends Entity {
                     distanceTable[self][i] = distanceTable[self][p.getSource()] + p.getMincost(i);
                     isChanged = true;
                 }
+                distanceTable[p.getSource()][i] = p.getMincost(i);
             }
             if (isChanged) {
                 for (int neighbor : neighbors) {
