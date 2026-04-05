@@ -23,7 +23,6 @@ public class Entity0 extends Entity {
                 }
             }
         }
-        System.out.println("neighbors node " + self + ": " + neighbors.toString());
         this.printDT();
         for (int neighbor : neighbors) {
             Packet p = new Packet(self, neighbor, distanceTable[self]);
@@ -74,7 +73,8 @@ public class Entity0 extends Entity {
 
     public void printDT() {
         System.out.println();
-        System.out.println("           via");
+        System.out.println("node " + self + "           via");
+        //System.out.println("           via");
         System.out.println(" D0 |  0  1   2   3");
         System.out.println("----+------------");
         for (int i = 0; i < NetworkSimulator.NUMENTITIES; i++) {

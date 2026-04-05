@@ -22,14 +22,12 @@ public class Entity3 extends Entity {
                 }
             }
         }
-        System.out.println("neighbors node " + self + ": " + neighbors.toString());
         this.printDT();
         for (int neighbor : neighbors) {
             Packet p = new Packet(self, neighbor, distanceTable[self]);
             NetworkSimulator.toLayer2(p);
         }
     }
-
     // Handle updates when a packet is received. Students will need to call
     // NetworkSimulator.toLayer2() with new packets based upon what they
     // send to update. Be careful to construct the source and destination of
@@ -73,7 +71,7 @@ public class Entity3 extends Entity {
 
     public void printDT() {
         System.out.println();
-        System.out.println("           via");
+        System.out.println("node " + self + "           via");
         System.out.println(" D3 |  0   1   2   3");
         System.out.println("----+-----------------");
         for (int i = 0; i < NetworkSimulator.NUMENTITIES; i++) {
