@@ -1,6 +1,6 @@
 public class Entity2 extends Entity {
-    int[][] distanceTable = new int[NetworkSimulator.NUMENTITIES][NetworkSimulator.NUMENTITIES];
-    final int self = 2;
+    private int[][] distanceTable = new int[NetworkSimulator.NUMENTITIES][NetworkSimulator.NUMENTITIES];
+    private final int self = 2;
     private java.util.HashSet<Integer> neighbors = new java.util.HashSet<>();
 
     public Entity2() {
@@ -28,16 +28,17 @@ public class Entity2 extends Entity {
             NetworkSimulator.toLayer2(p);
         }
     }
+
     // Handle updates when a packet is received. Students will need to call
     // NetworkSimulator.toLayer2() with new packets based upon what they
     // send to update. Be careful to construct the source and destination of
     // the packet correctly. Read the warning in NetworkSimulator.java for more
     // details.
     public void update(Packet p) {
-        this.printDT();
         System.out.println("___________________________________________");
         System.out.println("The beginning of update() in node " + self);
         System.out.println("___________________________________________");
+        this.printDT();
         boolean isChanged = false;
         if (self == p.getDest()) {
             for (int i = 0; i < distanceTable[self].length; ++i) {
@@ -71,9 +72,9 @@ public class Entity2 extends Entity {
 
     public void printDT() {
         System.out.println();
-        //System.out.println("           via");
-        System.out.println("node " + self + "           via");
-        System.out.println(" D2 |  0   1   2   3");
+        System.out.println("          via");
+        //System.out.println("node " + self + "           via");
+        System.out.println(" D" + self + " |  0   1   2   3");
         System.out.println("----+-----------------");
         for (int i = 0; i < NetworkSimulator.NUMENTITIES; i++) {
             System.out.print("   " + i + "|");

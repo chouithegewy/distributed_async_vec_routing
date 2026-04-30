@@ -1,10 +1,9 @@
 public class Entity1 extends Entity {
-    int[][] distanceTable = new int[NetworkSimulator.NUMENTITIES][NetworkSimulator.NUMENTITIES];
-    final int self = 1;
+    private int[][] distanceTable = new int[NetworkSimulator.NUMENTITIES][NetworkSimulator.NUMENTITIES];
+    private final int self = 1;
     private java.util.HashSet<Integer> neighbors = new java.util.HashSet<>();
 
     public Entity1() {
-        // Init private copy of cost for entity
         // cost[1][0] = 1;
         // cost[1][1] = 0;
         // cost[1][2] = 1;
@@ -36,10 +35,10 @@ public class Entity1 extends Entity {
     // the packet correctly. Read the warning in NetworkSimulator.java for more
     // details.
     public void update(Packet p) {
-        this.printDT();
         System.out.println("___________________________________________");
         System.out.println("The beginning of update() in node " + self);
         System.out.println("___________________________________________");
+        this.printDT();
         boolean isChanged = false;
         if (self == p.getDest()) {
             for (int i = 0; i < distanceTable[self].length; ++i) {
@@ -73,9 +72,9 @@ public class Entity1 extends Entity {
 
     public void printDT() {
         System.out.println();
-        System.out.println("node " + self + "           via");
-        //System.out.println("           via");
-        System.out.println(" D1 |  0   1   2   3");
+        System.out.println("          via");
+        //System.out.println("node " + self + "           via");
+        System.out.println(" D" + self + " |  0   1   2   3");
         System.out.println("----+-----------------");
         for (int i = 0; i < NetworkSimulator.NUMENTITIES; i++) {
             System.out.print("   " + i + "|");

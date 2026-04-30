@@ -1,10 +1,9 @@
 public class Entity0 extends Entity {
-    protected int[][] distanceTable = new int[NetworkSimulator.NUMENTITIES][NetworkSimulator.NUMENTITIES];
-    final int self = 0; // whoami
+    private int[][] distanceTable = new int[NetworkSimulator.NUMENTITIES][NetworkSimulator.NUMENTITIES];
+    private final int self = 0; // whoami
     private java.util.HashSet<Integer> neighbors = new java.util.HashSet<>();
 
     public Entity0() {
-        // Init private copy of cost for entity
         // cost[0][0] = 0;
         // cost[0][1] = 1;
         // cost[0][2] = 3;
@@ -73,10 +72,10 @@ public class Entity0 extends Entity {
 
     public void printDT() {
         System.out.println();
-        System.out.println("node " + self + "           via");
-        //System.out.println("           via");
-        System.out.println(" D0 |  0  1   2   3");
-        System.out.println("----+------------");
+        System.out.println("          via");
+        //System.out.println("node " + self + "           via");
+        System.out.println(" D" + self + " |  0   1   2   3");
+        System.out.println("----+-----------------");
         for (int i = 0; i < NetworkSimulator.NUMENTITIES; i++) {
             System.out.print("   " + i + "|");
             for (int j = 0; j < NetworkSimulator.NUMENTITIES; j++) {
